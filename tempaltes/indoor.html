@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Indoor Plants</title>
+    <link rel="stylesheet" href="indoor.css">
+</head>
+<body>
+    <h1>Indoor Plants Collections</h1>
+    <h4>Green Home</h4>
+
+    <!-- Product Cards -->
+    <div class="image-container">
+
+        <div class="image-card">
+            <img src="id1.jpeg" alt="MONSTERA DELICIOSA">
+            <div class="image-details">
+                <h3>Monstera Deliciosa</h3>
+                <p><strong>Description:</strong> A popular tropical plant with large, glossy leaves.</p>
+                <p><strong>Rate:</strong> ₹250</p>
+                <button onclick="addToCart('Monstera Deliciosa', 250)">BUY NOW</button>
+            </div>
+        </div>
+      
+        <div class="image-card">
+            <img src="peacelily.jpeg" alt="Peace Lily">
+            <div class="image-details">
+                <h3>Peace Lily</h3>
+                <p><strong>Description:</strong> Native to tropical rainforests, perfect for indoors.</p>
+                <p><strong>Rate:</strong> ₹200</p>
+                <button onclick="addToCart('Peace Lily', 200)">BUY NOW</button>
+            </div>
+        </div>
+      
+        <div class="image-card">
+            <img src="snake.jpeg" alt="Snake Plant">
+            <div class="image-details">
+                <h3>Snake Plant</h3>
+                <p><strong>Rate:</strong> ₹200</p>
+                <button onclick="addToCart('Snake Plant', 200)">BUY NOW</button>
+                
+            </div>
+        </div>
+        <div class="image-card">
+            <img src="chinese.jpeg" alt="Snake Plant">
+            <div class="image-details">
+                <h3>Chinese Evergreen</h3>
+                <p><strong>Rate:</strong> ₹200</p>
+                <button onclick="addToCart('Chinese Evergreen', 200)">BUY NOW</button>
+                
+            </div>
+        </div>
+        <div class="image-card">
+            <img src="golden.jpeg" alt="Snake Plant">
+            <div class="image-details">
+                <h3>Golden Pothos</h3>
+                <p><strong>Rate:</strong> ₹250</p>
+                <button onclick="addToCart('Golden Pothos', 250)">BUY NOW</button>
+                
+            </div>
+        </div>
+        <div class="image-card">
+            <img src="zzplant.jpeg" alt="Snake Plant">
+            <div class="image-details">
+                <h3>ZZ Plant</h3>
+                <p><strong>Rate:</strong> ₹250</p>
+                <button onclick="addToCart('ZZ Plant', 250)">BUY NOW</button>
+                
+            </div>
+        </div>
+      
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+      <button onclick="goToCheckout()">Go to Checkout</button>
+
+
+  </div>
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    }
+  
+    function goToCheckout() {
+      window.location.href = "checkoutlist.html";
+    }
+  </script>
+  
+  
+ </body></html>

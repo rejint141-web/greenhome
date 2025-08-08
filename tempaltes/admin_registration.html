@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Website - Registration</title>
+  <link rel="stylesheet" href="mainpage.css">
+</head>
+<body>
+
+  <header>
+    <h1>Green Home</h1>
+    <p>Your One-Stop Gardening Companion</p>
+  </header>
+
+  <section class="head">
+    <h2>Welcome to Green Home</h2>
+    <p>Explore the beauty of nature with our carefully curated plant collections and gardening tools. Whether you're a beginner or a green thumb, we have something for everyone.</p>
+  </section>
+         <!-- ADMIN Registration Form -->
+  <div class="registration-form admin-registration">
+    <h2>Admin Registration</h2>
+    <form action="admin_registration.php" method="POST">
+      <label for="admin-username">Admin Username:</label>
+      <input type="text" id="admin-username" name="username" required>
+
+      <label for="admin-email">Email:</label>
+      <input type="email" id="admin-email" name="email" required>
+
+      <label for="admin-password">Password:</label>
+      <input type="password" id="admin-password" name="password" required>
+
+      <label for="admin-confirm-password">Confirm Password:</label>
+      <input type="password" id="admin-confirm-password" name="confirm_password" required>
+
+      <!-- Optional: Admin code for security -->
+      <label for="admin-code">Admin Access Code:</label>
+      <input type="text" id="admin-code" name="admin_code" required>
+
+      <button type="submit">Register as Admin</button>
+    </form>
+  </div>
+
+  <footer>
+    &copy; 2025 Green Home. All rights reserved.
+  </footer>
+
+</body>
+</html>

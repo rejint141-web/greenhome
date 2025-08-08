@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Outdoor Plants</title>
+    <link rel="stylesheet" href="indoor.css">
+</head>
+<body>
+
+    <h1>Outdoor Plants Collections</h1> 
+    <h4>Green Home</h4>
+    <img src="leaf.png" alt="Leaf Logo" style="position: absolute; top: 15px; left: 100px;" width="50" height="50">
+
+    <div class="image-container">
+
+        <div class="image-card">
+            <img src="Adenium.jpeg" alt="Adenium">
+            <div class="image-details">
+                <h3>Adenium</h3>
+                <p><strong>Description:</strong> Desert rose with a thick trunk and vibrant flowers.</p>
+                <p><strong>Rate:</strong> ₹300</p>
+                <button class="buy-now" data-name="Adenium" data-price="300">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="adenium1.jpeg" alt="Adenium">
+            <div class="image-details">
+                <h3>Adenium</h3>
+                <p><strong>Rate:</strong> ₹350</p>
+                <button class="buy-now" data-name="Adenium" data-price="350">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="Millingtonia-jasmine.jpeg" alt="Millingtonia jasmine">
+            <div class="image-details">
+                <h3>Millingtonia Hortensis</h3>
+                <p><strong>Description:</strong> A tropical ornamental and medicinal plant.</p>
+                <p><strong>Rate:</strong> ₹200</p>
+                <button class="buy-now" data-name="Millingtonia Hortensis" data-price="200">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="Bougainvillea2.jpeg" alt="Bougainvillea">
+            <div class="image-details">
+                <h3>Bougainvillea</h3>
+                <p><strong>Rate:</strong> ₹200</p>
+                <button class="buy-now" data-name="Bougainvillea" data-price="200">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="bougainvillea-white.jpeg" alt="Bougainvillea">
+            <div class="image-details">
+                <h3>Bougainvillea</h3>
+                <p><strong>Rate:</strong> ₹250</p>
+                <button class="buy-now" data-name="Bougainvillea" data-price="250">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="bougainvillea1.jpeg" alt="Bougainvillea">
+            <div class="image-details">
+                <h3>Bougainvillea</h3>
+                <p><strong>Rate:</strong> ₹300</p>
+                <button class="buy-now" data-name="Bougainvillea" data-price="300">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="hibiscus.jpeg" alt="Hibiscus">
+            <div class="image-details">
+                <h3>Hibiscus</h3>
+                <p><strong>Rate:</strong> ₹150</p>
+                <button class="buy-now" data-name="Hibiscus" data-price="150">BUY NOW</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Checkout Button -->
+    <div style="text-align: center; margin-top: 40px;">
+        <button onclick="goToCheckout()">Go To Checkout</button>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${name} added to cart!`);
+        }
+
+        document.querySelectorAll('.buy-now').forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                addToCart(name, price);
+            });
+        });
+
+        function goToCheckout() {
+            window.location.href = "checkoutlist.html";
+        }
+    </script>
+
+</body>
+</html>

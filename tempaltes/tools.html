@@ -1,0 +1,91 @@
+<html>
+<head>
+    <title>Gardening Tools</title>
+    <link rel="stylesheet" href="indoor.css">
+</head>
+<body>
+    <h1>Gardening Tools</h1>
+    <h4>Green Home</h4>
+
+    <!-- Add this line -->
+<div class="image-container">
+  <div class="image-card">
+      <img src="spade.jpeg" alt="spade set">
+      <div class="image-details">
+          <h3>Spade set</h3>
+          <p><strong>Rate:</strong> 299/-</p>
+          <button class="buy-now" data-name="Spade set" data-price="299">BUY NOW</button>
+      </div>
+  </div>
+
+  <div class="image-card">
+      <img src="hoe.jpeg" alt="Hoe">
+      <div class="image-details">
+          <h3>Hoe</h3>
+          <p><strong>Rate:</strong> 345/-</p>
+          <button class="buy-now" data-name="Hoe" data-price="345">BUY NOW</button>
+      </div>
+  </div>
+
+  <div class="image-card">
+      <img src="pot.jpeg" alt="Clay Pot">
+      <div class="image-details">
+          <h3>Clay Pot</h3>
+          <p><strong>Rate:</strong> 150/-</p>
+          <button class="buy-now" data-name="Clay Pot" data-price="150">BUY NOW</button>
+      </div>
+  </div>
+
+  <div class="image-card">
+      <img src="gloves.jpeg" alt="Garden Gloves">
+      <div class="image-details">
+          <h3>Garden Gloves</h3>
+          <p><strong>Rate:</strong> 90/-</p>
+          <button class="buy-now" data-name="Garden Gloves" data-price="90">BUY NOW</button>
+      </div>
+  </div>
+
+  <div class="image-card">
+      <img src="pruner.jpeg" alt="Pruner Cutter">
+      <div class="image-details">
+          <h3>Pruner Cutter</h3>
+          <p><strong>Rate:</strong> 599/-</p>
+          <button class="buy-now" data-name="Pruner Cutter" data-price="599">BUY NOW</button>
+      </div>
+  </div>
+</div> <!-- Close image-container -->
+
+
+    <div style="text-align: center; margin-top: 40px;">
+        <button onclick="goToCheckout()">Go to Checkout</button>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${name} added to cart!`);
+        }
+
+        // Attach event listeners to all "BUY NOW" buttons
+        document.querySelectorAll('.buy-now').forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                addToCart(name, price);
+            });
+        });
+
+        function goToCheckout() {
+            window.location.href = "checkoutlist.html";
+        }
+    </script>
+</body>
+</html>

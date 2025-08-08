@@ -1,0 +1,99 @@
+body{
+    background-color: rgb(252, 253, 251);
+    
+    background-size: cover;
+}
+h1{
+    text-align: center;
+    color:rgb(21, 212, 87);
+    text-overflow: unset;
+    text-shadow: 1px -1px;
+    
+
+
+}
+h4{
+    text-align: center;
+    color:rgb(165, 195, 67);
+    font-style: italic;
+    text-shadow: 0rlh;
+}
+.image-card {
+    display: flex;
+    align-items: flex-start;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.image-card img {
+    width: 200px;
+    height: auto;
+    margin-right: 20px;
+    border-radius: 8px;
+}
+
+.image-details {
+    flex: 1;
+}
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .image-card {
+            display: flex;
+            margin: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        .image-card img {
+            width: 150px;
+            height: auto;
+            margin-right: 20px;
+        }
+
+        .image-details {
+            max-width: 600px;
+        }
+
+        .cart {
+            margin-top: 50px;
+            border-top: 2px solid #ccc;
+            padding-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #aaa;
+            text-align: center;
+        }
+
+        .cart-summary {
+            margin-top: 10px;
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+            margin-right: 10px;
+            background-color: #2c7a2c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #256b25;
+        }

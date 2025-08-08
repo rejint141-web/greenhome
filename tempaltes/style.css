@@ -1,0 +1,94 @@
+body {
+    color: deepskyblue;
+    background-image:url('background.jpeg');
+    background-size:cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+h1 {
+    font-size: 100pt;
+    font-style: oblique;
+    text-align: center;
+    color:greenyellow;
+}
+a {color:antiquewhite;
+    text-align: right;
+    padding-right: 0%;
+}
+.home-link {
+    text-align: right;
+    padding: 10px;
+    word-spacing:5px;
+    font-size: 20px;
+  }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f9f0;
+            color: #333;
+        }
+
+        header {
+            background-color: #4CAF50;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            background: #388E3C;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .welcome-section {
+            padding: 40px;
+            text-align: center;
+            background-color: #e8f5e9;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: space-around;
+            padding: 30px;
+        }
+
+        .category {
+            width: 30%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .category img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #2E7D32;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+
+

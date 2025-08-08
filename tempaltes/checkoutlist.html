@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - Green Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #2c7a2c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #aaa;
+      text-align: center;
+    }
+
+    form {
+      max-width: 500px;
+      margin-top: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background-color: #2c7a2c;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #256b25;
+    }
+
+    .note {
+      color: #777;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Checkout</h1>
+
+  <h2>Your Cart</h2>
+  <table id="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="cart-body">
+      <!-- Cart items will be populated here -->
+    </tbody>
+  </table>
+
+  <h2>Customer Details</h2>
+  <form id="checkout-form">
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" required>
+
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" required>
+
+    <label for="address">Shipping Address:</label>
+    <textarea id="address" rows="4" required></textarea>
+
+    <button type="submit">Place Order</button>
+  </form>
+
+  <p class="note">Note: This is a demo checkout. No real purchase is made.</p>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      const cartBody = document.getElementById('cart-body');
+      cartBody.innerHTML = '';
+
+      let total = 0;
+      cart.forEach(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.qty}</td>
+          <td>₹${item.price}</td>
+          <td>₹${itemTotal}</td>
+        `;
+        cartBody.appendChild(row);
+      });
+
+      const totalRow = document.createElement('tr');
+      totalRow.innerHTML = `
+        <td colspan="3" style="text-align: right;"><strong>Total:</strong></td>
+        <td><strong>₹${total}</strong></td>
+      `;
+      cartBody.appendChild(totalRow);
+    }
+
+    renderCart();
+
+    document.getElementById('checkout-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      if (!name || !phone || !email || !address) {
+        alert("Please fill out all fields.");
+        return;
+      }
+
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      // Build order summary
+      let orderSummary = `🛒 Order Summary:\n\n`;
+      cart.forEach(item => {
+        orderSummary += `${item.name} x ${item.qty} = ₹${item.price * item.qty}\n`;
+      });
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      orderSummary += `\nTotal: ₹${total}\n\n`;
+
+      orderSummary += `👤 Customer Info:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nAddress: ${address}`;
+
+      alert(orderSummary);
+      alert("✅ Order placed successfully!");
+
+      // Clear cart
+      localStorage.removeItem('cart');
+      window.location.href = "thankyou.html"; // redirect back to plant page
+    });
+  </script>
+</body>
+</html>
